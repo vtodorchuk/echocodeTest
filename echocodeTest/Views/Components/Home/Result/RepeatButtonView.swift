@@ -33,4 +33,5 @@ struct RepeatButtonView: View {
 
 #Preview {
     RepeatButtonView()
+        .environment(SpeechRecordingViewModel())
 }

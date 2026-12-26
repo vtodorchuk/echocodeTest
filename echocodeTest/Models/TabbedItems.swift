@@ -7,25 +7,23 @@
 
 import Foundation
 
-enum TabbedItems: Int, CaseIterable{
+enum TabbedItems: Int, CaseIterable, Identifiable {
     case translator = 0
     case clicker = 1
-    
-    var title: String{
+
+    var id: Int { rawValue }
+
+    var title: String {
         switch self {
-        case .translator:
-            return "Translator"
-        case .clicker:
-            return "Clicker"
+        case .translator: "Translator"
+        case .clicker: "Clicker"
         }
     }
-    
-    var iconName: String{
+
+    var iconName: String {
         switch self {
-        case .translator:
-            return "messages"
-        case .clicker:
-            return "gear"
+        case .translator: "messages"
+        case .clicker: "gear"
         }
     }
 }

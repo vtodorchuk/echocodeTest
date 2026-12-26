@@ -20,7 +20,9 @@ struct ResultHeaderView: View {
                 .fontWeight(.semibold)
             Spacer()
             dismissButton()
+                .accessibilityHidden(true)
                 .opacity(0)
+                .disabled(true)
         }
     }
     
@@ -37,10 +39,12 @@ struct ResultHeaderView: View {
                         .resizable()
                         .frame(width: 28, height: 28)
                 }
+            .accessibilityLabel("Close result")
         }
     }
 }
 
 #Preview {
     ResultHeaderView()
+        .environment(SpeechRecordingViewModel())
 }

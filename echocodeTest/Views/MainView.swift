@@ -8,19 +8,21 @@
 import SwiftUI
 
 struct MainView: View {
-    @State var selectedTab = 0
-    @State var isTabBarVisable = true
-    
+    @State private var selectedTab = 0
+    @State private var isTabBarVisible = true
+
     var body: some View {
         ZStack(alignment: .bottom) {
             TabView(selection: $selectedTab) {
-                HomeView(selectedTab: $selectedTab, isTabBarVisable: $isTabBarVisable)
+                HomeView(selectedTab: $selectedTab, isTabBarVisible: $isTabBarVisible)
+                    .toolbar(.hidden, for: .tabBar)
                     .tag(0)
-                SettingsView(selectedTab: $selectedTab, isTabBarVisable: $isTabBarVisable)
+                SettingsView(selectedTab: $selectedTab, isTabBarVisible: $isTabBarVisible)
+                    .toolbar(.hidden, for: .tabBar)
                     .tag(1)
             }
-            
-            if isTabBarVisable {
+
+            if isTabBarVisible {
                 TabBarView(selectedTab: $selectedTab)
             }
         }
@@ -29,4 +31,6 @@ struct MainView: View {
 
 #Preview {
     MainView()
+        .environment(PetsViewModel())
+        .environment(SpeechRecordingViewModel())
 }
